@@ -41,6 +41,23 @@ e994c0;pointer-events:none;animation:rise 5s linear forwards;z-index:4}@keyframe
 </main>
 <footer class="wrap footer">Made with questionable confidence and a little <span class="heart">♥</span>.<br><br>End of presentation. Your smile is the only review that matters.</footer>
 <script>
+const GOOGLE_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbwR56C1PuJXC8hpfjERiRNnS6Z4baDYLY9O01TTb6q4y22Sv01za9ywaVaoIHSn2Dbq/exec";
+
+// Sends a response to Google Sheets. The no-cors request avoids a browser
+// preflight; the browser cannot read the response, but Apps Script receives it.
+function saveResponse(type, answer) {
+  try {
+    fetch(GOOGLE_SHEET_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type: type, answer: answer })
+    }).catch(error => console.error('Could not send response:', error));
+  } catch (error) {
+    console.error('Could not send response:', error);
+  }
+}
+
 function showPage(number){
   const first=document.getElementById('page1');
   const second=document.getElementById('page2');
@@ -50,11 +67,11 @@ function showPage(number){
   if(number===2){hearts(14);}
 }
 const replies=["Noted. I shall now be insufferably happy. 😌","Interesting. I will be taking that as a yes. 👀","That's cute. Don't worry, your secret is safe with me. 🤭","Excellent answer. Date two committee approves. ❤️"];
-function answer(i){document.getElementById('quizResult').textContent=replies[i]}
+function answer(i){const choices=["A little. Don't get excited. 🙄","A normal amount. Maybe. 😌","More than I'm admitting. 🤭","Can we just plan date two? ❤️"];document.getElementById('quizResult').textContent=replies[i];saveResponse('Quiz Answer',choices[i]);}
 const surprises=["Plot twist: you're my favorite notification. 📱","I was going to play it cool. That plan failed. 😭","Official reminder: you looked lovely on our first date.","If smiling at your phone is embarrassing, we're both in trouble. 😂","Breaking news: someone wants to see you again. Sources say it's me. 👀","You + me + another date. Sounds like a decent plan, no? ❤️","This is your sign to send me a random 'hey'. Just saying."];
-let last=-1,count=0;function reveal(){let n;do{n=Math.floor(Math.random()*surprises.length)}while(n===last);last=n;count++;document.getElementById('surprise').textContent=surprises[n];document.getElementById('surpriseCount').textContent='Surprise unlocked: '+count+' ✦';hearts(5)}
-function yesDate(){document.getElementById('dateResult').textContent='Excellent. I was hoping you would say that. The details stay classified for now. 🤫❤️';hearts(18)}
-let moves=0;function moveMaybe(){moves++;const b=document.getElementById('maybe');const lines=['Are you sure? There may be snacks. 🍟','Counter-offer: good company included. 😌','I am politely campaigning for a yes. 😂','This button is getting nervous.'];b.textContent=lines[(moves-1)%lines.length];if(moves>=4){b.textContent='Okay, okay 😂';document.getElementById('dateResult').textContent='No pressure, Gauri. The invitation stays open. ♡'}}
+let last=-1,count=0;function reveal(){let n;do{n=Math.floor(Math.random()*surprises.length)}while(n===last);last=n;count++;document.getElementById('surprise').textContent=surprises[n];document.getElementById('surpriseCount').textContent='Surprise unlocked: '+count+' ✦';saveResponse('Secret Surprise Opened',surprises[n]);hearts(5)}
+function yesDate(){document.getElementById('dateResult').textContent='Excellent. I was hoping you would say that. The details stay classified for now. 🤫❤️';saveResponse('Second Date Response','Obviously yes');hearts(18)}
+let moves=0;function moveMaybe(){moves++;const b=document.getElementById('maybe');const lines=['Are you sure? There may be snacks. 🍟','Counter-offer: good company included. 😌','I am politely campaigning for a yes. 😂','This button is getting nervous.'];b.textContent=lines[(moves-1)%lines.length];if(moves>=4){b.textContent='Okay, okay 😂';document.getElementById('dateResult').textContent='No pressure, Gauri. The invitation stays open. ♡'}saveResponse('Second Date Response','I need convincing (tap '+moves+')');}
 function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='float-heart';h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*22)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6500)}}
 </script>
 </body></html>
