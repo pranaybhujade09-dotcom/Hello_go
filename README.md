@@ -1,26 +1,10 @@
 Gauri Surprise ❤️
-
-A personal surprise website created with love.
-
+A personal two-page surprise website made with HTML, CSS and JavaScript.
 Features
-
-- Dark luxury design
-- Black, pink and purple theme
-- Interactive surprise messages
-- Personal apology section
-- Special date surprise
-- Responsive design for mobile and desktop
-
-Technologies Used
-
-- HTML
-- CSS
-- JavaScript
-
-Deployment
-
-Hosted using Vercel.
-
-Note
-
-This is a personal project created as a special surprise.
+Separate welcome screen and second page
+Romantic transitions and floating hearts
+First-date report, interactive quiz and surprise messages
+Personal apology note and second-date invitation
+Responsive layout for mobile and desktop
+Deploy
+Import this repository into Vercel using the Other preset. The homepage is index.html.
