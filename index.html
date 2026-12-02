@@ -69,7 +69,7 @@ body{background:radial-gradient(ellipse at 15% 12%,rgba(222,111,174,.17),transpa
 <header class="wrap top"><div>✦ A LITTLE PLOT TWIST</div><div class="seal">PRIVATE • FOR GAURI</div></header>
 <main class="wrap">
 <div class="page active" data-title="Welcome" id="page1">
-<section class="hero"><div class="eyebrow">An extremely unofficial announcement</div><h1>Hey, <em>Gauri.</em></h1><p class="sub">So… our first date happened. I made a tiny recap, added a few very serious questions (not serious at all), and saved one little surprise for you.</p><button class="btn" onclick="showPage(2)">Okay, show me 😂💗</button><div class="scroll">TAP WHEN YOU'RE READY ✨</div><div class="funny-note">⚠️ Tiny warning: 2% serious, 98% silly. Continue at your own risk 😂</div></section>
+<section class="hero"><div class="eyebrow">An extremely unofficial announcement</div><h1>Hey, <em>Gauri.</em></h1><p class="sub">So… our first date happened. I made a tiny recap, added a few very serious questions (not serious at all), and saved one little surprise for you.</p><button class="btn" onclick="nextPage()">Okay, show me 😂💗</button><div class="scroll">TAP WHEN YOU'RE READY ✨</div><div class="funny-note">⚠️ Tiny warning: 2% serious, 98% silly. Continue at your own risk 😂</div></section>
 </div>
 
 <div class="page" data-title="First date report card 📋" id="page2"><div class="screen-inner"><section class="screen-card" id="report"><div class="kicker">01 / The official-ish records</div><h2>First date report card</h2><p class="desc">The review committee (me, obviously) has completed its extremely scientific evaluation.</p><div class="card" style="margin-top:25px"><div class="report"><div><div class="tag">Overall experience</div><div style="font:500 26px 'Playfair Display',serif;margin-top:7px">Would happily repeat.</div></div><div class="score">A++</div></div><div class="stat"><span>Conversation quality</span><span>Suspiciously good ✦</span></div><div class="stat"><span>Time spent</span><span>Not nearly enough</span></div><div class="stat"><span>My current status</span><span>Thinking about it 👀</span></div><div class="stat"><span>Recommendation</span><span>Part two required</span></div><p style="color:var(--muted);font-size:12px;margin:12px 0 0">*Results may be biased. The examiner has a crush on the subject.</p></div></section></div></div><div class="page" data-title="A small apology 🥺" id="page3"><div class="screen-inner"><section class="screen-card" id="apology"><div class="kicker">02 / A small thing from my heart</div><h2>If I got something wrong…</h2><div class="card"><div class="letter">Gauri,<br/><br/>I also wanted to say I'm sorry for anything I may have said or done unintentionally that hurt you or made you feel uncomfortable. <em>I may not have meant it that way, but I understand that it can still affect you.</em><br/><br/>I don't want to brush it aside or make excuses. I'll try to be more thoughtful, listen better, and be more careful with your feelings.<br/><br/>I'm not expecting you to forget it or respond in any particular way. I just wanted you to know that I genuinely am sorry. ❤️</div></div></section></div></div><div class="page" data-title="The very serious quiz 🤣" id="page4"><div class="screen-inner"><section class="screen-card"><div class="kicker">03 / A very serious quiz</div><h2>Be ho
@@ -98,7 +98,7 @@ function saveResponse(type, answer) {
 
 
 let currentPage=1;
-const totalPages=7;
+const totalPages=document.querySelectorAll('main .page').length||7;
 const pageNames=["The beginning ✨","First date recap 📋","A little honesty 💌","Very serious quiz 🤣","Secret surprise 🤫","One little note 💗","The next chapter 😎"];
 const dots=document.getElementById('pageDots');
 pageNames.forEach((name,i)=>{
@@ -107,25 +107,35 @@ pageNames.forEach((name,i)=>{
   dot.addEventListener('click',()=>showPage(i+1)); dots.appendChild(dot);
 });
 function showPage(number){
-  currentPage=Math.max(1,Math.min(totalPages,number));
-  document.querySelectorAll('main .page').forEach((page,index)=>{
-    page.classList.toggle('active',index===currentPage-1);
-    page.setAttribute('aria-hidden',index===currentPage-1?'false':'true');
+  const pages=[...document.querySelectorAll('main .page')];
+  if(!pages.length) return;
+  currentPage=Math.max(1,Math.min(pages.length,Number(number)||1));
+  pages.forEach((page,index)=>{
+    const active=index===currentPage-1;
+    page.classList.toggle('active',active);
+    page.setAttribute('aria-hidden',active?'false':'true');
   });
-  document.getElementById('progressLabel').textContent=String(currentPage).padStart(2,'0')+' / '+String(totalPages).padStart(2,'0');
-  document.getElementById('stepName').textContent=pageNames[currentPage-1];
-  document.getElementById('progressFill').style.width=(currentPage/totalPages*100)+'%';
-  [...dots.children].forEach((dot,i)=>dot.classList.toggle('active',i===currentPage-1));
-  document.getElementById('backBtn').disabled=currentPage===1;
+  const label=document.getElementById('progressLabel');
+  const name=document.getElementById('stepName');
+  const fill=document.getElementById('progressFill');
+  const back=document.getElementById('backBtn');
   const next=document.getElementById('nextBtn');
-  next.textContent=currentPage===totalPages?'Replay ↺':'Next ✨';
-  next.setAttribute('aria-label',currentPage===totalPages?'Replay from the beginning':'Go to next page');
-  document.getElementById('appNav').style.opacity=currentPage===1?'.72':'1';
-  if(currentPage===2)hearts(5);
-  if(currentPage===totalPages)hearts(9);
+  const nav=document.getElementById('appNav');
+  if(label) label.textContent=String(currentPage).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+  if(name) name.textContent=pageNames[currentPage-1]||'Keep going ✨';
+  if(fill) fill.style.width=(currentPage/pages.length*100)+'%';
+  if(dots) [...dots.children].forEach((dot,i)=>dot.classList.toggle('active',i===currentPage-1));
+  if(back) back.disabled=currentPage===1;
+  if(next){next.textContent=currentPage===pages.length?'Replay ↺':'Next ✨';next.setAttribute('aria-label',currentPage===pages.length?'Replay from the beginning':'Go to next page');}
+  if(nav) nav.style.opacity=currentPage===1?'.72':'1';
+  if(currentPage===2 && typeof hearts==='function') hearts(5);
+  if(currentPage===pages.length && typeof hearts==='function') hearts(9);
 }
-function nextPage(){if(currentPage===totalPages){showPage(1)}else{showPage(currentPage+1)}}
+window.showPage=showPage;
+function nextPage(){const count=document.querySelectorAll('main .page').length||totalPages;showPage(currentPage>=count?1:currentPage+1)}
+window.nextPage=nextPage;
 function previousPage(){showPage(currentPage-1)}
+window.previousPage=previousPage;
 document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight' && !['BUTTON','INPUT','TEXTAREA'].includes(document.activeElement.tagName)) nextPage();
   if(e.key==='ArrowLeft' && !['BUTTON','INPUT','TEXTAREA'].includes(document.activeElement.tagName)) previousPage();
@@ -142,14 +152,4 @@ const replies=[
 "Noted. I will now pretend to be calm about this. 😌",
 "An official answer with unofficially cute energy. 👀",
 "That answer has been forwarded to my smile department. 🤭",
-"Date two committee has received your application. ❤️"
-];
-function answer(i){
-  const choices=["A little. Don't get excited. 🙄","A normal amount. Maybe. 😌","More than I'm admitting. 🤭","Can we just plan date two? ❤️"];
-  document.querySelectorAll('.option').forEach((b,index)=>b.classList.toggle('selected',index===i));
-  document.getElementById('quizResult').textContent=replies[i];
-  saveResponse('Quiz Answer',choices[i]);
-  if(i===3)hearts(7);
-}
-const surprises=[
-"Plot twist: you're my favourite notification.
+"Date two committe
