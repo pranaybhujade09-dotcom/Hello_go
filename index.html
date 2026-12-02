@@ -1,7 +1,8 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b16"><title>A Little Surprise for Gauri ♡</title>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#100b16" name="theme-color"/><title>A Little Surprise for Gauri ♡</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 :root{--bg:#100b16;--panel:#1b1222;--pink:#f2a5c8;--pink2:#d86da7;--lav:#c6a7e8;--muted:#b9a9bf;--white:#fff7fc;--line:#49334e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 5%,#39203d 0,transparent 35%),radial-gradient(ellipse at 0% 45%,#28172e 0,transparent 32%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");z-index:-1}.wrap{width:min(900px,92%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:25px 0;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}.seal{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--pink)}.hero{min-height:83vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 0 90px;position:relative}.eyebrow{color:var(--pink);letter-spacing:4px;text-transform:uppercase;font-size:11px}.hero h1{font:600 clamp(54px,11vw,105px)/1.02 'Playfair Display',serif;margin:24px 0 15px;letter-spacing:-3px}.hero h1 em{color:var(--pink);font-weight:500}.sub{max-width:510px;color:#d1c1d4;line-height:1.8;font-size:15px}.btn{border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(110deg,var(--pink),#c88ce0);color:#211323;font-weight:700;cursor:pointer;box-shadow:0 8px 30px #d86da733;transition:.2s;font-size:14px}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px #d86da755}.btn.ghost{background:#26192e;color:var(--white);border:1px solid var(--line);box-shadow:none}.hero .btn{margin-top:28px}.scroll{position:absolute;bottom:28px;color:#9c879f;font-size:10px;letter-s
@@ -14,32 +15,38 @@ e994c0;pointer-events:none;animation:rise 5s linear forwards;z-index:4}@keyframe
 .page-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0 12px}
 .romantic-emojis{font-size:23px;letter-spacing:7px;text-align:center;margin:18px 0}
 .page-intro{text-align:center;margin:0 auto 28px;max-width:620px}
+
+/* App-style, one-screen-at-a-time redesign */
+html{scroll-behavior:auto}body{min-height:100svh;overflow-x:hidden}.top{padding:17px 0 8px}
+main.wrap{min-height:calc(100svh - 105px);display:flex;flex-direction:column;justify-content:center}
+.page{display:none;min-height:calc(100svh - 190px);width:100%;align-items:center;justify-content:center;padding:12px 0 22px;animation:pageIn .42s ease both}
+.page.active{display:flex}.hero{min-height:unset;width:100%;padding:24px 0 30px}.hero .scroll{display:none}
+.screen-inner{width:100%;max-width:760px;margin:auto}.screen-card{padding:18px 0;border:0;max-width:100%}.screen-card .card{max-width:100%}
+.screen-card h2{font-size:clamp(30px,6vw,48px)}.screen-card .desc{margin-bottom:18px}
+.page-intro{display:none}.app-nav{width:min(760px,100%);margin:0 auto 16px;padding:12px 0 4px;position:relative}
+.progress-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-align:center;margin-bottom:8px}
+.progress-track{height:3px;border-radius:9px;background:#ffffff18;overflow:hidden}.progress-track span{display:block;height:100%;width:14.285%;background:linear-gradient(90deg,var(--pink),var(--lav));transition:width .3s ease}
+.nav-buttons{display:flex;justify-content:space-between;gap:12px;margin-top:14px}.nav-buttons .btn{min-width:112px}
+.nav-buttons button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.funny-note{color:var(--lav);font-size:12px;margin-top:20px;letter-spacing:.3px}
+.footer{padding:8px 0 18px;font-size:11px}
+.screen-card .section{padding:0;border:0}.screen-card .invite{padding:clamp(24px,5vw,45px) 20px}
+.screen-card .quiz-options{grid-template-columns:1fr 1fr}
+@media(max-width:600px){main.wrap{min-height:calc(100svh - 95px)}.page{min-height:calc(100svh - 175px);padding:6px 0 12px}.screen-card{padding:8px 0}.screen-card .card{padding:18px}.screen-card .letter{font-size:16px;line-height:1.7}.screen-card .quiz-options{grid-template-columns:1fr}.nav-buttons .btn{min-width:100px;padding:12px 17px}.top{padding-top:14px}}
 </style>
 </head>
 <body>
 <header class="wrap top"><div>✦ A LITTLE PLOT TWIST</div><div class="seal">PRIVATE • FOR GAURI</div></header>
 <main class="wrap">
-<div id="page1" class="page active">
-<section class="hero"><div class="eyebrow">An extremely unofficial announcement</div><h1>Hey, <em>Gauri.</em></h1><p class="sub">So… our first date happened. And now I have a tiny confession, a questionable amount of confidence, and a very important follow-up investigation.</p><button class="btn" onclick="showPage(2)">Okay, I'm listening 💗 ↓</button><div class="scroll">TAP WHEN YOU'RE READY ✨</div></section>
+<div class="page active" data-title="Welcome" id="page1">
+<section class="hero"><div class="eyebrow">An extremely unofficial announcement</div><h1>Hey, <em>Gauri.</em></h1><p class="sub">So… our first date happened. And now I have a tiny confession, a questionable amount of confidence, and a very important follow-up investigation.</p><button class="btn" onclick="showPage(2)">Okay, I'm listening 💗 ↓</button><div class="scroll">TAP WHEN YOU'RE READY ✨</div><div class="funny-note">⚠️ Warning: excessive cuteness and questionable jokes ahead 😂</div></section>
 </div>
-<div id="page2" class="page">
-<div class="page-intro section" style="border-top:0;padding-top:55px">
-<div class="romantic-emojis">💗 🥹 🌙 ✨</div>
-<div class="kicker">A little more from me</div>
-<h2>Okay… here goes. 💌</h2>
-<p class="desc" style="margin:0 auto">No dramatic speeches. Just a few honest things I wanted you to know.</p>
-</div>
-<section class="section" id="report"><div class="kicker">01 / The official-ish records</div><h2>First date report card</h2><p class="desc">The review committee (me, obviously) has completed its extremely scientific evaluation.</p><div class="card" style="margin-top:25px"><div class="report"><div><div class="tag">Overall experience</div><div style="font:500 26px 'Playfair Display',serif;margin-top:7px">Would happily repeat.</div></div><div class="score">A++</div></div><div class="stat"><span>Conversation quality</span><span>Suspiciously good ✦</span></div><div class="stat"><span>Time spent</span><span>Not nearly enough</span></div><div class="stat"><span>My current status</span><span>Thinking about it 👀</span></div><div class="stat"><span>Recommendation</span><span>Part two required</span></div><p style="color:var(--muted);font-size:12px;margin:12px 0 0">*Results may be biased. The examiner has a crush on the subject.</p></div></section>
-<section class="section" id="apology"><div class="kicker">02 / A small thing from my heart</div><h2>If I got something wrong…</h2><div class="card"><div class="letter">Gauri,<br><br>I also wanted to say I'm sorry for anything I may have said or done unintentionally that hurt you or made you feel uncomfortable. <em>I may not have meant it that way, but I understand that it can still affect you.</em><br><br>I don't want to brush it aside or make excuses. I'll try to be more thoughtful, listen better, and be more careful with your feelings.<br><br>I'm not expecting you to forget it or respond in any particular way. I just wanted you to know that I genuinely am sorry. ❤️</div></div></section>
-<section class="section"><div class="kicker">03 / A very serious quiz</div><h2>Be honest with me.</h2><p class="desc">How much did you miss me after our first date? Choose carefully. Your answer will be treated with totally unnecessary importance.</p><div class="card" style="margin-top:24px"><div id="question" style="font:500 23px 'Playfair Display',serif">Select your official answer, Gauri:</div><div class="quiz-options"><button class="option" onclick="answer(0)">A little. Don't get excited. 🙄</button><button class="option" onclick="answer(1)">A normal amount. Maybe. 😌</button><button class="option" onclick="answer(2)">More than I'm admitting. 🤭</button><button class="option" onclick="answer(3)">Can we just plan date two? ❤️</button></div><div class="result" id="quizResult" aria-live="polite"></div></div></section>
-<section class="section"><div class="kicker">04 / Classified button</div><h2>Unlock a tiny surprise.</h2><p class="desc">This button has absolutely no practical purpose. Which is precisely why you should press it.</p><div class="card surprise-box"><div class="tag">Tap to reveal • repeat as needed</div><div class="surprise-text" id="surprise">Your secret message is waiting…</div><button class="btn" onclick="reveal()">Reveal my surprise ♡</button><div class="toast" id="surpriseCount"></div></div></section>
-<section class="section"><div class="kicker">05 / A note, briefly pretending not to be cheesy</div><h2>One thing I wanted to say.</h2><div class="card"><div class="letter">Gauri,<br><br>I had a really nice time with you. I don't want to make this sound like a movie dialogue, so I'll keep it simple: <em>I'd like to make more memories with you.</em><br><br>No pressure, no dramatic promises. Just good conversations, silly jokes, and seeing where this little story goes.<br><br>And yes, I am absolutely using a whole website to say this. My creativity deserves some appreciation. 😂<br><br><em>— Someone hoping for a second date</em></div></div></section>
-<section class="section"><div class="kicker">04 / One thing I genuinely mean</div><h2>A little apology. 🥺</h2><div class="card"><div class="letter">Gauri,<br><br>If I said or did anything unintentionally that hurt you, made you uncomfortable, or upset you, I'm genuinely sorry. I never wanted that. I know good intentions don't erase how something may have felt, and I don't want to make excuses.<br><br>I'll try to be more thoughtful and understand you better. You don't have to reply to this or forgive me just because I said sorry. I simply wanted to acknowledge it honestly. 💗<br><br><em>— Me</em></div></div></section>
-<section class="section"><div class="invite"><div class="kicker">06 / The next chapter</div><h2>One more date?</h2><p>I could tell you the plan right now…<br>but where's the fun in ruining a surprise? 🤫<br><br>All you need to know: there's a next chapter waiting.</p><div class="actions"><button class="btn" onclick="yesDate()">Obviously yes 😏</button><button class="btn ghost" id="maybe" onclick="moveMaybe()">I need convincing</button></div><div class="toast" id="dateResult" aria-live="polite"></div></div></section>
-<div class="page-controls"><button class="btn ghost" onclick="showPage(1)">← Back</button><button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></div>
-</div>
-</main>
-<footer class="wrap footer">Made with questionable confidence and a little <span class="heart">♥</span>.<br><br>End of presentation. Your smile is the only review that matters.</footer>
+
+<div class="page" data-title="First date report card 📋" id="page2"><div class="screen-inner"><section class="screen-card" id="report"><div class="kicker">01 / The official-ish records</div><h2>First date report card</h2><p class="desc">The review committee (me, obviously) has completed its extremely scientific evaluation.</p><div class="card" style="margin-top:25px"><div class="report"><div><div class="tag">Overall experience</div><div style="font:500 26px 'Playfair Display',serif;margin-top:7px">Would happily repeat.</div></div><div class="score">A++</div></div><div class="stat"><span>Conversation quality</span><span>Suspiciously good ✦</span></div><div class="stat"><span>Time spent</span><span>Not nearly enough</span></div><div class="stat"><span>My current status</span><span>Thinking about it 👀</span></div><div class="stat"><span>Recommendation</span><span>Part two required</span></div><p style="color:var(--muted);font-size:12px;margin:12px 0 0">*Results may be biased. The examiner has a crush on the subject.</p></div></section></div></div><div class="page" data-title="A small apology 🥺" id="page3"><div class="screen-inner"><section class="screen-card" id="apology"><div class="kicker">02 / A small thing from my heart</div><h2>If I got something wrong…</h2><div class="card"><div class="letter">Gauri,<br/><br/>I also wanted to say I'm sorry for anything I may have said or done unintentionally that hurt you or made you feel uncomfortable. <em>I may not have meant it that way, but I understand that it can still affect you.</em><br/><br/>I don't want to brush it aside or make excuses. I'll try to be more thoughtful, listen better, and be more careful with your feelings.<br/><br/>I'm not expecting you to forget it or respond in any particular way. I just wanted you to know that I genuinely am sorry. ❤️</div></div></section></div></div><div class="page" data-title="The very serious quiz 🤣" id="page4"><div class="screen-inner"><section class="screen-card"><div class="kicker">03 / A very serious quiz</div><h2>Be ho
+nest with me.</h2><p class="desc">How much did you miss me after our first date? Choose carefully. Your answer will be treated with totally unnecessary importance.</p><div class="card" style="margin-top:24px"><div id="question" style="font:500 23px 'Playfair Display',serif">Select your official answer, Gauri:</div><div class="quiz-options"><button class="option" onclick="answer(0)">A little. Don't get excited. 
+🙄</button><button class="option" onclick="answer(1)">A normal amount. Maybe. 😌</button><button class="option" onclick="answer(2)">More than I'm admitting. 🤭</button><button class="option" onclick="answer(3)">Can we just plan date two? ❤️</button></div><div aria-live="polite" class="result" id="quizResult"></div></div></section></div></div><div class="page" data-title="Classified surprise 🤫" id="page5"><div class="screen-inner"><section class="screen-card"><div class="kicker">04 / Classified button</div><h2>Unlock a tiny surprise.</h2><p class="desc">This button has absolutely no practical purpose. Which is precisely why you should press it.</p><div class="card surprise-box"><div class="tag">Tap to reveal • repeat as needed</div><div class="surprise-text" id="surprise">Your secret message is waiting…</div><button class="btn" onclick="reveal()">Reveal my surprise ♡</button><div class="toast" id="surpriseCount"></div></div></section></div></div><div class="page" data-title="One thing I wanted to say 💌" id="page6"><div class="screen-inner"><section class="screen-card"><div class="kicker">05 / A note, briefly pretending not to be cheesy</div><h2>One thing I wanted to say.</h2><div class="card"><div class="letter">Gauri,<br/><br/>I had a really nice time with you. I don't want to make this sound like a movie dialogue, so I'll keep it simple: <em>I'd like to make more memories with you.</em><br/><br/>No pressure, no dramatic promises. Just good conversations, silly jokes, and seeing where this little story goes.<br/><br/>And yes, I am absolutely using a whole website to say this. My creativity deserves some appreciation. 😂<br/><br/><em>— Someone hoping for a second date</em></div></div></section></div></div><div class="page" data-title="The next chapter 😎" id="page7"><div class="screen-inner"><section class="screen-card"><div class="invite"><div class="kicker">06 / The next chapter</div><h2>One more date?</h2><p>I could tell you the plan right now…<br/>but where's the fun in ruining a surprise? 
+🤫<br/><br/>All you need to know: there's a next chapter waiting.</p><div class="actions"><button class="btn" onclick="yesDate()">Obviously yes 😏</button><button class="btn ghost" id="maybe" onclick="moveMaybe()">I need convincing</button></div><div aria-live="polite" class="toast" id="dateResult"></div></div></section></div></div><div class="app-nav" id="appNav"><div class="progress-label" id="progressLabel">01 / 07</div><div class="progress-track"><span id="progressFill"></span></div><div class="nav-buttons"><button class="btn ghost" disabled="" id="backBtn" onclick="previousPage()">← Back</button><button class="btn" id="nextBtn" onclick="nextPage()">Next ✨</button></div></div></main>
+<footer class="wrap footer">Made with questionable confidence, silly jokes and a little <span class="heart">♥</span>. 😂</footer>
 <script>
 const GOOGLE_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbwR56C1PuJXC8hpfjERiRNnS6Z4baDYLY9O01TTb6q4y22Sv01za9ywaVaoIHSn2Dbq/exec";
 
@@ -58,14 +65,22 @@ function saveResponse(type, answer) {
   }
 }
 
+let currentPage=1;
+const totalPages=7;
 function showPage(number){
-  const first=document.getElementById('page1');
-  const second=document.getElementById('page2');
-  first.classList.toggle('active',number===1);
-  second.classList.toggle('active',number===2);
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(number===2){hearts(14);}
+  currentPage=Math.max(1,Math.min(totalPages,number));
+  document.querySelectorAll('main .page').forEach((page,index)=>page.classList.toggle('active',index===currentPage-1));
+  document.getElementById('progressLabel').textContent=String(currentPage).padStart(2,'0')+' / '+String(totalPages).padStart(2,'0');
+  document.getElementById('progressFill').style.width=(currentPage/totalPages*100)+'%';
+  document.getElementById('backBtn').disabled=currentPage===1;
+  const next=document.getElementById('nextBtn');
+  next.textContent=currentPage===totalPages?'Start again ↺':'Next ✨';
+  window.scrollTo(0,0);
+  if(currentPage===2)hearts(8);
+  if(currentPage===totalPages)hearts(12);
 }
+function nextPage(){if(currentPage===totalPages){showPage(1)}else{showPage(currentPage+1)}}
+function previousPage(){showPage(currentPage-1)}
 const replies=["Noted. I shall now be insufferably happy. 😌","Interesting. I will be taking that as a yes. 👀","That's cute. Don't worry, your secret is safe with me. 🤭","Excellent answer. Date two committee approves. ❤️"];
 function answer(i){const choices=["A little. Don't get excited. 🙄","A normal amount. Maybe. 😌","More than I'm admitting. 🤭","Can we just plan date two? ❤️"];document.getElementById('quizResult').textContent=replies[i];saveResponse('Quiz Answer',choices[i]);}
 const surprises=["Plot twist: you're my favorite notification. 📱","I was going to play it cool. That plan failed. 😭","Official reminder: you looked lovely on our first date.","If smiling at your phone is embarrassing, we're both in trouble. 😂","Breaking news: someone wants to see you again. Sources say it's me. 👀","You + me + another date. Sounds like a decent plan, no? ❤️","This is your sign to send me a random 'hey'. Just saying."];
@@ -73,5 +88,7 @@ let last=-1,count=0;function reveal(){let n;do{n=Math.floor(Math.random()*surpri
 function yesDate(){document.getElementById('dateResult').textContent='Excellent. I was hoping you would say that. The details stay classified for now. 🤫❤️';saveResponse('Second Date Response','Obviously yes');hearts(18)}
 let moves=0;function moveMaybe(){moves++;const b=document.getElementById('maybe');const lines=['Are you sure? There may be snacks. 🍟','Counter-offer: good company included. 😌','I am politely campaigning for a yes. 😂','This button is getting nervous.'];b.textContent=lines[(moves-1)%lines.length];if(moves>=4){b.textContent='Okay, okay 😂';document.getElementById('dateResult').textContent='No pressure, Gauri. The invitation stays open. ♡'}saveResponse('Second Date Response','I need convincing (tap '+moves+')');}
 function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='float-heart';h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*22)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6500)}}
+
+showPage(1);
 </script>
 </body></html>
