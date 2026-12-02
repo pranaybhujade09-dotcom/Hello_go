@@ -7,935 +7,560 @@
 <meta name="theme-color" content="#100b16">
 <title>A Little Surprise for Gauri ♡</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
 :root {
   --bg:#100b16;
-  --panel:#1b1222;
-  --pink:#ffafd2;
-  --pink2:#e47bb4;
-  --lav:#d3b7f4;
-  --muted:#b9a9bf;
-  --white:#fff7fc;
-  --line:#49334e;
+  --pink:#ff9bc5;
+  --purple:#c6a0ff;
+  --white:#fff5fb;
+  --muted:#c3b3c9;
 }
 
-* { box-sizing:border-box; }
+*{box-sizing:border-box}
 
-html { scroll-behavior:auto; }
-
-body {
+body{
   margin:0;
-  min-height:100svh;
-  background:
-    radial-gradient(ellipse at 15% 12%,rgba(222,111,174,.17),transparent 34%),
-    radial-gradient(ellipse at 88% 78%,rgba(157,113,210,.15),transparent 35%),
-    var(--bg);
+  min-height:100vh;
   color:var(--white);
+  background:
+    radial-gradient(circle at 15% 15%,#392044 0,transparent 35%),
+    radial-gradient(circle at 85% 85%,#291a3c 0,transparent 35%),
+    var(--bg);
   font-family:'DM Sans',sans-serif;
   overflow-x:hidden;
 }
 
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.12;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
-  z-index:-1;
-}
+button{font:inherit;cursor:pointer}
 
-.wrap {
-  width:min(900px,92%);
+.app{
+  width:100%;
+  max-width:520px;
+  min-height:100vh;
   margin:auto;
+  padding:22px 20px 35px;
+  display:flex;
+  flex-direction:column;
 }
 
-.top {
+.top{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:17px 0 8px;
+  margin-bottom:25px;
   color:var(--muted);
-  font-size:11px;
+  font-size:13px;
+}
+
+.logo{
+  color:var(--pink);
   letter-spacing:2px;
-  text-transform:uppercase;
-  position:relative;
-  z-index:2;
+  font-weight:700;
 }
 
-.seal {
-  border:1px solid var(--line);
-  border-radius:99px;
-  padding:8px 12px;
-  color:var(--pink);
-  background:#ffffff08;
+.progress{
+  height:4px;
+  background:#3b2c42;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:25px;
 }
 
-main.wrap {
-  min-height:calc(100svh - 105px);
+.progress-fill{
+  height:100%;
+  width:12.5%;
+  background:linear-gradient(90deg,var(--pink),var(--purple));
+  transition:width .4s ease;
+}
+
+.page{display:none;flex:1}
+
+.page.active{
   display:flex;
   flex-direction:column;
-  justify-content:center;
+  animation:appear .45s ease;
 }
 
-.page {
-  display:none;
-  min-height:calc(100svh - 190px);
-  width:100%;
-  align-items:center;
-  justify-content:center;
-  padding:12px 0 22px;
+@keyframes appear{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-.page.active {
-  display:flex;
-  animation:screenEnter .48s ease both;
-}
-
-@keyframes screenEnter {
-  from { opacity:0;transform:translateY(18px) scale(.985); }
-  to { opacity:1;transform:translateY(0) scale(1); }
-}
-
-.hero {
-  min-height:unset;
-  width:100%;
-  padding:24px 0 30px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  position:relative;
-}
-
-.eyebrow {
+.eyebrow{
   color:var(--pink);
-  letter-spacing:4px;
-  text-transform:uppercase;
+  letter-spacing:2px;
   font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:15px;
 }
 
-.hero h1 {
-  font:600 clamp(54px,11vw,105px)/1.02 'Playfair Display',serif;
-  margin:24px 0 15px;
-  letter-spacing:-3px;
-  text-shadow:0 8px 45px #f2a5c833;
+h1,h2{
+  font-family:'Playfair Display',serif;
+  line-height:1.2;
+  margin:0 0 18px;
 }
 
-.hero h1 em {
-  color:var(--pink);
-  font-weight:500;
-}
+h1{font-size:clamp(34px,9vw,48px)}
+h2{font-size:32px}
 
-.sub {
-  max-width:510px;
-  color:#d1c1d4;
+p{
+  color:var(--muted);
   line-height:1.8;
   font-size:15px;
 }
 
-.btn {
+.highlight{color:var(--pink)}
+.emoji{font-size:48px;margin:15px 0}
+
+.card{
+  background:linear-gradient(145deg,#281a32,#19121f);
+  border:1px solid #49304f;
+  border-radius:22px;
+  padding:22px;
+  margin:16px 0;
+  box-shadow:0 15px 40px #0003;
+}
+
+.card h3{margin:0 0 10px;color:var(--pink)}
+.card p{margin:0 0 12px}
+.card p:last-child{margin-bottom:0}
+
+.primary,.secondary,.choice{
   border:0;
-  border-radius:999px;
-  padding:14px 22px;
-  background:linear-gradient(110deg,var(--pink),#c88ce0);
-  color:#211323;
+  border-radius:15px;
+  padding:15px 18px;
+  width:100%;
+  margin-top:12px;
   font-weight:700;
-  cursor:pointer;
-  box-shadow:0 8px 30px #d86da733;
-  transition:.2s;
-  font-size:14px;
-  min-height:45px;
+  transition:transform .2s;
 }
 
-.btn:hover {
-  transform:translateY(-3px);
-  box-shadow:0 12px 36px #d86da755;
+.primary{
+  color:#241322;
+  background:linear-gradient(110deg,#ffafd1,#d4adff);
+  box-shadow:0 8px 25px #e78bc533;
 }
 
-.btn:active { transform:scale(.97); }
-
-.btn.ghost {
-  background:#26192e;
+.secondary{
   color:var(--white);
-  border:1px solid var(--line);
-  box-shadow:none;
+  background:#34243d;
+  border:1px solid #684b70;
 }
 
-.btn:disabled {
-  opacity:.35;
+.choice{
+  text-align:left;
+  color:var(--white);
+  background:#281d32;
+  border:1px solid #513c5b;
+}
+
+.primary:active,.secondary:active,.choice:active{
+  transform:scale(.98);
+}
+
+button:disabled{
+  opacity:.4;
   cursor:not-allowed;
-  transform:none;
 }
 
-.hero .btn { margin-top:28px; }
-
-.scroll {
-  display:none;
+.bottom{
+  display:flex;
+  gap:12px;
+  margin-top:auto;
+  padding-top:30px;
 }
 
-.funny-note {
-  color:var(--lav);
+.bottom button{flex:1}
+.bottom .secondary{max-width:105px}
+
+.page-number{
+  text-align:center;
+  color:#9e8ba8;
   font-size:12px;
-  margin-top:20px;
-  letter-spacing:.3px;
+  margin-top:17px;
+}
+
+.note{
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:var(--white);
   line-height:1.7;
 }
 
-.screen-inner {
-  width:100%;
-  max-width:760px;
-  margin:auto;
-}
-
-.screen-card {
-  padding:18px 0;
-  border:0;
-  max-width:100%;
-}
-
-.kicker {
-  color:var(--pink);
-  font-size:10px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:10px;
-}
-
-.screen-card h2 {
-  font:500 clamp(30px,6vw,48px)/1.15 'Playfair Display',serif;
-  letter-spacing:-.7px;
-  margin:12px 0;
-}
-
-.desc {
-  color:var(--muted);
-  line-height:1.75;
-  max-width:580px;
-  margin-bottom:18px;
-}
-
-.card {
-  background:linear-gradient(145deg,rgba(43,27,51,.94),rgba(23,15,30,.96));
-  border:1px solid #76517466;
-  border-radius:22px;
-  padding:25px;
-  box-shadow:0 20px 70px #0003;
-}
-
-.report {
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:12px;
-  align-items:center;
-  margin-top:10px;
-}
-
-.score {
-  font:600 46px 'Playfair Display',serif;
-  color:var(--pink);
-}
-
-.tag {
-  color:var(--lav);
-  font-size:11px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-
-.stat {
-  border-top:1px solid #ffffff13;
-  padding:16px 0;
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  color:#dfd1e1;
-}
-
-.stat span:last-child { color:var(--pink); }
-
-.letter {
-  font:500 19px/1.9 'Playfair Display',serif;
-  color:#eadde9;
-}
-
-.letter em { color:var(--pink); }
-
-.quiz-options {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:22px;
-}
-
-.option {
-  border:1px solid var(--line);
-  background:#211629;
-  color:var(--white);
-  border-radius:14px;
-  padding:15px;
-  cursor:pointer;
-  text-align:left;
-  transition:.2s;
-  min-height:66px;
-  line-height:1.45;
-}
-
-.option:hover {
-  border-color:var(--pink);
-  transform:translateY(-2px);
-}
-
-.option.selected {
-  border-color:var(--pink);
-  background:linear-gradient(120deg,#4a2942,#2a1b36);
-  box-shadow:0 0 0 1px #f2a5c833;
-}
-
-.result {
-  color:var(--pink);
-  min-height:25px;
-  margin-top:17px;
-  font-weight:600;
-  line-height:1.6;
-}
-
-.surprise-box {
-  text-align:center;
-  padding:35px 22px;
-}
-
-.surprise-text {
-  font:italic clamp(21px,4vw,29px)/1.45 'Playfair Display',serif;
-  color:var(--pink);
-  min-height:70px;
-  margin:20px auto;
-  max-width:570px;
-}
-
-.invite {
-  text-align:center;
-  background:radial-gradient(ellipse at 50% 0%,#482747,#1b1222 60%);
-  border:1px solid #69425f;
-  border-radius:26px;
-  padding:45px 24px;
-  box-shadow:0 20px 80px #0005;
-}
-
-.invite h2 {
-  font-size:clamp(36px,7vw,58px);
-}
-
-.invite p {
-  color:#d8c5d9;
-  line-height:1.8;
-}
-
-.actions {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:25px;
-}
-
-.toast {
-  margin:18px auto 0;
-  color:var(--lav);
-  min-height:24px;
-}
-
-.app-nav {
-  width:min(760px,100%);
-  margin:0 auto 16px;
-  padding:12px 0 4px;
-  position:relative;
-}
-
-.progress-label {
-  display:flex;
-  justify-content:space-between;
-  letter-spacing:1.5px;
-  font-size:10px;
-  color:var(--muted);
-  margin-bottom:8px;
-}
-
-.step-name {
-  color:var(--pink);
-  letter-spacing:.5px;
-}
-
-.page-dots {
-  display:flex;
-  justify-content:center;
-  gap:7px;
-  margin:0 auto 9px;
-}
-
-.page-dots button {
-  width:6px;
-  height:6px;
-  padding:0;
-  border:0;
-  border-radius:20px;
-  background:#ffffff35;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.page-dots button.active {
-  width:22px;
-  background:var(--pink);
-}
-
-.progress-track {
-  height:3px;
-  border-radius:9px;
-  background:#ffffff18;
-  overflow:hidden;
-}
-
-.progress-track span {
-  display:block;
-  height:100%;
-  width:14.285%;
-  background:linear-gradient(90deg,var(--pink),var(--lav));
-  transition:width .3s ease;
-}
-
-.nav-buttons {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-top:14px;
-}
-
-.nav-buttons .btn { min-width:112px; }
-
-.footer {
-  text-align:center;
-  color:#8f7d94;
-  padding:8px 0 18px;
-  font-size:11px;
-  opacity:.8;
-}
-
-.heart { color:var(--pink); }
-
-.float-heart {
+.heart{
   position:fixed;
   bottom:-30px;
-  color:#e994c0;
   pointer-events:none;
-  animation:rise 5s linear forwards;
-  z-index:4;
-  filter:drop-shadow(0 0 8px #f2a5c877);
+  animation:floatUp 5s linear forwards;
+  z-index:10;
 }
 
-@keyframes rise {
-  to {
-    transform:translateY(-110vh) rotate(35deg);
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh) rotate(25deg);
     opacity:0;
   }
 }
 
-@media(max-width:600px) {
-  .top {
-    font-size:9px;
-    letter-spacing:1.3px;
-    padding-top:14px;
-  }
-
-  main.wrap {
-    min-height:calc(100svh - 95px);
-  }
-
-  .page {
-    min-height:calc(100svh - 175px);
-    padding:6px 0 12px;
-  }
-
-  .screen-card { padding:8px 0; }
-
-  .screen-card .card { padding:18px; }
-
-  .screen-card .letter {
-    font-size:16px;
-    line-height:1.7;
-  }
-
-  .screen-card .quiz-options {
-    grid-template-columns:1fr;
-  }
-
-  .nav-buttons .btn {
-    min-width:98px;
-    padding:12px 17px;
-  }
-
-  .report { grid-template-columns:1fr; }
-
-  .score { font-size:38px; }
-
-  .invite { padding:30px 17px; }
-
-  .letter {
-    font-size:16px;
-    line-height:1.7;
-  }
+.result{
+  color:var(--pink);
+  font-weight:600;
+  min-height:25px;
+  margin-top:12px;
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
+.center{
+  text-align:center;
+  justify-content:center;
+}
+
+.center .card{text-align:center}
+.small{font-size:12px;color:#9e8ba8}
+
+.surprise-message{
+  color:var(--white);
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  line-height:1.6;
+  min-height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
 </style>
 </head>
 
 <body>
+<main class="app">
 
-<header class="wrap top">
-  <div>✦ A LITTLE PLOT TWIST</div>
-  <div class="seal">PRIVATE • FOR GAURI</div>
-</header>
+<div class="top">
+  <div class="logo">A LITTLE SURPRISE ♡</div>
+  <div id="topCount">01 / 08</div>
+</div>
 
-<main class="wrap">
+<div class="progress">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
 
-<!-- PAGE 1: WELCOME -->
-<div class="page active" id="page1" data-title="Welcome">
-  <section class="hero">
-    <div class="eyebrow">An extremely unofficial announcement</div>
-    <h1>Hey, <em>Gauri.</em></h1>
-
-    <p class="sub">
-      So… our first date happened. I made a tiny recap,
-      added a few very serious questions (not serious at all),
-      and saved one little surprise for you.
+<!-- PAGE 1 -->
+<section class="page active" data-page="1">
+  <div class="eyebrow">A little something for you</div>
+  <div class="emoji">💗✨</div>
+  <h1>Hey, <span class="highlight">Gauri</span></h1>
+  <p>
+    I made something special for you.
+    It's a little collection of memories, smiles,
+    and a few surprises.
+  </p>
+  <div class="card">
+    <h3>Before we begin...</h3>
+    <p>
+      Just relax, take your time, and enjoy every little page.
+      This one is made especially for you.
     </p>
+  </div>
+  <button class="primary" onclick="nextPage()">
+    Okay, show me 😂💗
+  </button>
+</section>
 
-    <button class="btn" type="button" onclick="nextPage()">
-      Okay, show me 😂💗
-    </button>
+<!-- PAGE 2 -->
+<section class="page" data-page="2">
+  <div class="eyebrow">Page 02 · The memories</div>
+  <div class="emoji">📝</div>
+  <h2>First Date Report Card</h2>
+  <p>Let's see how our little adventure went!</p>
+  <div class="card">
+    <h3>Smile level</h3>
+    <p>10/10 — Absolutely unforgettable. 😄</p>
+  </div>
+  <div class="card">
+    <h3>Fun level</h3>
+    <p>100/10 — More memories needed!</p>
+  </div>
+  <div class="card">
+    <h3>Overall experience</h3>
+    <p>Excellent. Would happily do it again. 💗</p>
+  </div>
+  <p class="small">Official result: One more adventure recommended.</p>
+</section>
 
-    <div class="funny-note">
-      ⚠️ Tiny warning: 2% serious, 98% silly.
-      Continue at your own risk 😂
+<!-- PAGE 3 -->
+<section class="page" data-page="3">
+  <div class="eyebrow">Page 03 · A little apology</div>
+  <div class="emoji">🥹💌</div>
+  <h2>One little thing...</h2>
+  <div class="card">
+    <p class="note">
+      If I ever made a mistake or made you feel bad,
+      I'm genuinely sorry.
+    </p>
+    <p>
+      Sometimes words don't come out perfectly,
+      but I hope you always know that your happiness matters.
+    </p>
+  </div>
+  <p>Let's keep the good memories and make even better ones. ♡</p>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" data-page="4">
+  <div class="eyebrow">Page 04 · A tiny quiz</div>
+  <div class="emoji">🤭</div>
+  <h2>One important question!</h2>
+  <p>What should our next adventure be?</p>
+  <button class="choice" onclick="answerQuiz('More fun and laughter 😂')">
+    😂 More fun and laughter
+  </button>
+  <button class="choice" onclick="answerQuiz('More memories together 💗')">
+    💗 More memories together
+  </button>
+  <button class="choice" onclick="answerQuiz('Can we just plan date two? ❤️')">
+    ❤️ Can we just plan date two?
+  </button>
+  <div class="result" id="quizResult"></div>
+</section>
+
+<!-- PAGE 5: ORIGINAL SECRET SURPRISE -->
+<section class="page" data-page="5">
+  <div class="eyebrow">Page 05 · A secret</div>
+  <div class="emoji">🎁🔐</div>
+  <h2>A Secret Surprise</h2>
+
+  <div class="card center">
+    <div class="emoji">💌</div>
+
+    <div class="surprise-message" id="surprise">
+      Your secret message is waiting…
     </div>
-  </section>
-</div>
 
-<!-- PAGE 2: REPORT CARD -->
-<div class="page" id="page2" data-title="First date report card">
-  <div class="screen-inner">
-    <section class="screen-card" id="report">
-      <div class="kicker">01 / The official-ish records</div>
-      <h2>First date report card</h2>
+    <div class="result" id="surpriseCount"></div>
 
-      <p class="desc">
-        The review committee (me, obviously) has completed
-        its extremely scientific evaluation.
-      </p>
-
-      <div class="card">
-        <div class="report">
-          <div>
-            <div class="tag">Overall experience</div>
-            <div style="font:500 26px 'Playfair Display',serif;margin-top:7px">
-              Would happily repeat.
-            </div>
-          </div>
-          <div class="score">A++</div>
-        </div>
-
-        <div class="stat">
-          <span>Conversation quality</span>
-          <span>Suspiciously good ✦</span>
-        </div>
-
-        <div class="stat">
-          <span>Time spent</span>
-          <span>Not nearly enough</span>
-        </div>
-
-        <div class="stat">
-          <span>My current status</span>
-          <span>Thinking about it 👀</span>
-        </div>
-
-        <div class="stat">
-          <span>Recommendation</span>
-          <span>Part two required</span>
-        </div>
-
-        <p style="color:var(--muted);font-size:12px;margin:12px 0 0">
-          *Results may be biased. The examiner has a crush on the subject.
-        </p>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- PAGE 3: APOLOGY -->
-<div class="page" id="page3" data-title="A small apology">
-  <div class="screen-inner">
-    <section class="screen-card" id="apology">
-      <div class="kicker">02 / A small thing from my heart</div>
-      <h2>If I got something wrong…</h2>
-
-      <div class="card">
-        <div class="letter">
-          Gauri,<br><br>
-
-          I also wanted to say I'm sorry for anything I may have
-          said or done unintentionally that hurt you or made you
-          feel uncomfortable.
-
-          <em>I may not have meant it that way, but I understand
-          that it can still affect you.</em><br><br>
-
-          I don't want to brush it aside or make excuses.
-          I'll try to be more thoughtful, listen better, and be
-          more careful with your feelings.<br><br>
-
-          I'm not expecting you to forget it or respond in any
-          particular way. I just wanted you to know that I
-          genuinely am sorry. ❤️
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- PAGE 4: QUIZ -->
-<div class="page" id="page4" data-title="The very serious quiz">
-  <div class="screen-inner">
-    <section class="screen-card">
-      <div class="kicker">03 / A very serious quiz</div>
-      <h2>Be honest with me.</h2>
-
-      <p class="desc">
-        How much did you miss me after our first date?
-        Choose carefully. Your answer will be treated with
-        totally unnecessary importance.
-      </p>
-
-      <div class="card">
-        <div id="question" style="font:500 23px 'Playfair Display',serif">
-          Select your official answer, Gauri:
-        </div>
-
-        <div class="quiz-options">
-          <button class="option" type="button" onclick="answer(0)">
-            A little. Don't get excited. 🙄
-          </button>
-
-          <button class="option" type="button" onclick="answer(1)">
-            A normal amount. Maybe. 😌
-          </button>
-
-          <button class="option" type="button" onclick="answer(2)">
-            More than I'm admitting. 🤭
-          </button>
-
-          <button class="option" type="button" onclick="answer(3)">
-            Can we just plan date two? ❤️
-          </button>
-        </div>
-
-        <div class="result" id="quizResult" aria-live="polite"></div>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- PAGE 5: SURPRISE -->
-<div class="page" id="page5" data-title="Classified surprise">
-  <div class="screen-inner">
-    <section class="screen-card">
-      <div class="kicker">04 / Classified button</div>
-      <h2>Unlock a tiny surprise.</h2>
-
-      <p class="desc">
-        This button has absolutely no practical purpose.
-        Which is precisely why you should press it.
-      </p>
-
-      <div class="card surprise-box">
-        <div class="tag">Tap to reveal • repeat as needed</div>
-
-        <div class="surprise-text" id="surprise">
-          Your secret message is waiting…
-        </div>
-
-        <button class="btn" type="button" onclick="reveal()">
-          Reveal my surprise ♡
-        </button>
-
-        <div class="toast" id="surpriseCount"></div>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- PAGE 6: PERSONAL NOTE -->
-<div class="page" id="page6" data-title="One little note">
-  <div class="screen-inner">
-    <section class="screen-card">
-      <div class="kicker">05 / A note, briefly pretending not to be cheesy</div>
-      <h2>One thing I wanted to say.</h2>
-
-      <div class="card">
-        <div class="letter">
-          Gauri,<br><br>
-
-          I had a really nice time with you. I don't want to
-          make this sound like a movie dialogue, so I'll keep
-          it simple:
-
-          <em>I'd like to make more memories with you.</em><br><br>
-
-          No pressure, no dramatic promises. Just good
-          conversations, silly jokes, and seeing where this
-          little story goes.<br><br>
-
-          And yes, I am absolutely using a whole website to say
-          this. My creativity deserves some appreciation. 😂<br><br>
-
-          <em>— Someone hoping for a second date</em>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- PAGE 7: INVITATION -->
-<div class="page" id="page7" data-title="The next chapter">
-  <div class="screen-inner">
-    <section class="screen-card">
-      <div class="invite">
-        <div class="kicker">06 / The next chapter</div>
-        <h2>One more date?</h2>
-
-        <p>
-          I could tell you the plan right now…<br>
-          but where's the fun in ruining a surprise? 🤫
-          <br><br>
-          All you need to know: there's a next chapter waiting.
-        </p>
-
-        <div class="actions">
-          <button class="btn" type="button" onclick="yesDate()">
-            Obviously yes 😏
-          </button>
-
-          <button class="btn ghost" id="maybe" type="button" onclick="maybeDate()">
-            Maybe another time 🙂
-          </button>
-        </div>
-
-        <div class="toast" id="dateResult" aria-live="polite"></div>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- NAVIGATION -->
-<div class="app-nav" id="appNav">
-
-  <div class="progress-label">
-    <span id="progressLabel">01 / 07</span>
-    <span class="step-name" id="stepName">The beginning ✨</span>
-  </div>
-
-  <div class="page-dots" id="pageDots" aria-label="Page progress"></div>
-
-  <div class="progress-track">
-    <span id="progressFill"></span>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn ghost" id="backBtn" type="button"
-      onclick="previousPage()" disabled>
-      ← Back
-    </button>
-
-    <button class="btn" id="nextBtn" type="button"
-      onclick="nextPage()">
-      Next ✨
+    <button class="primary" onclick="reveal()">
+      Reveal my surprise ♡
     </button>
   </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" data-page="6">
+  <div class="eyebrow">Page 06 · A personal note</div>
+  <div class="emoji">🌷</div>
+  <h2>A few words for you</h2>
+  <div class="card">
+    <p class="note">Dear Gauri,</p>
+    <p>
+      Some people make ordinary moments feel special.
+      Thank you for the laughs, the memories,
+      and all the little moments worth remembering.
+    </p>
+    <p>
+      I hope life gives you lots of reasons to smile.
+      Keep being your wonderful self. 💗
+    </p>
+    <p class="note">With lots of good wishes, ♡</p>
+  </div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" data-page="7">
+  <div class="eyebrow">Page 07 · One last question</div>
+  <div class="emoji">🌙✨</div>
+  <h2>Second Date Invitation</h2>
+  <div class="card">
+    <h3>Official invitation!</h3>
+    <p>
+      One more day, one more adventure,
+      and a whole lot of new memories.
+    </p>
+    <p class="note">So... shall we plan date two? 💗</p>
+  </div>
+  <button class="primary" onclick="dateResponse('Obviously yes ❤️')">
+    Obviously yes ❤️
+  </button>
+  <button class="secondary" onclick="dateResponse('Let me think 😂')">
+    Let me think 😂
+  </button>
+  <div class="result" id="dateResult"></div>
+</section>
+
+<!-- PAGE 8: SOFT ENDING -->
+<section class="page center" data-page="8">
+  <div class="eyebrow">A little ending</div>
+  <div class="emoji">🌷💗✨</div>
+  <h1>And that's all, <span class="highlight">Gauri.</span></h1>
+  <div class="card">
+    <p class="note">I hope this little surprise made you smile.</p>
+    <p>
+      Thank you for being a part of these memories.
+      Keep smiling, keep shining, and take care.
+    </p>
+    <p class="highlight">You deserve all the lovely things. ♡</p>
+  </div>
+  <h2 class="highlight">The End...</h2>
+  <p>Or maybe just the beginning. ✨</p>
+  <button class="secondary" onclick="showPage(1)">
+    ↻ Start again
+  </button>
+</section>
+
+<div class="bottom" id="navigation">
+  <button class="secondary" id="backButton" onclick="previousPage()">
+    ← Back
+  </button>
+  <button class="primary" id="nextButton" onclick="nextPage()">
+    Next ✨
+  </button>
 </div>
+
+<div class="page-number" id="pageNumber">01 / 08</div>
 
 </main>
 
-<footer class="wrap footer">
-  Made with a little thought, a lot of silly energy and
-  <span class="heart">♥</span>. 😂
-</footer>
-
 <script>
-"use strict";
-
-/* =========================================
-   GOOGLE SHEETS CONNECTION
-   Existing endpoint preserved.
-========================================= */
-
-const GOOGLE_SHEET_ENDPOINT =
+/* GOOGLE SHEETS CONNECTION */
+const SHEET_URL =
 "https://script.google.com/macros/s/AKfycbwR56C1PuJXC8hpfjERiRNnS6Z4baDYLY9O01TTb6q4y22Sv01za9ywaVaoIHSn2Dbq/exec";
 
+/* SAVE RESPONSES */
 function saveResponse(type, answer) {
-  try {
-    fetch(GOOGLE_SHEET_ENDPOINT, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify({
-        type: type,
-        answer: answer
-      })
-    }).catch(error => {
-      console.error("Could not send response:", error);
-    });
-  } catch (error) {
-    console.error("Could not send response:", error);
-  }
+  fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      type: type,
+      answer: answer
+    })
+  }).catch(error => {
+    console.log("Google Sheets error:", error);
+  });
 }
 
-/* =========================================
-   PAGE NAVIGATION
-========================================= */
-
+/* PAGE NAVIGATION */
 let currentPage = 1;
+const totalPages = 8;
 
-const pages = Array.from(
-  document.querySelectorAll("main .page")
-);
+function showPage(page) {
+  currentPage = Math.max(1, Math.min(page, totalPages));
 
-const totalPages = pages.length;
-
-const pageNames = [
-  "The beginning ✨",
-  "First date recap 📋",
-  "A little honesty 💌",
-  "Very serious quiz 🤣",
-  "Secret surprise 🤫",
-  "One little note 💗",
-  "The next chapter 😎"
-];
-
-const dots = document.getElementById("pageDots");
-
-function createPageDots() {
-  pageNames.forEach((name, index) => {
-    const dot = document.createElement("button");
-
-    dot.type = "button";
-    dot.setAttribute("aria-label", "Go to " + name);
-
-    dot.addEventListener("click", () => {
-      showPage(index + 1);
-    });
-
-    dots.appendChild(dot);
-  });
-}
-
-function showPage(number) {
-  const target = Math.max(
-    1,
-    Math.min(totalPages, Number(number) || 1)
-  );
-
-  currentPage = target;
-
-  pages.forEach((page, index) => {
-    const active = index === currentPage - 1;
-
-    page.classList.toggle("active", active);
-    page.setAttribute("aria-hidden", active ? "false" : "true");
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.toggle(
+      "active",
+      Number(section.dataset.page) === currentPage
+    );
   });
 
-  const label = document.getElementById("progressLabel");
-  const name = document.getElementById("stepName");
-  const fill = document.getElementById("progressFill");
-  const back = document.getElementById("backBtn");
-  const next = document.getElementById("nextBtn");
-  const nav = document.getElementById("appNav");
+  document.getElementById("progressFill").style.width =
+    (currentPage / totalPages * 100) + "%";
 
-  if (label) {
-    label.textContent =
-      String(currentPage).padStart(2, "0") +
-      " / " +
-      String(totalPages).padStart(2, "0");
+  document.getElementById("topCount").textContent =
+    String(currentPage).padStart(2, "0") + " / 08";
+
+  document.getElementById("pageNumber").textContent =
+    String(currentPage).padStart(2, "0") + " / 08";
+
+  document.getElementById("backButton").disabled =
+    currentPage === 1;
+
+  document.getElementById("nextButton").textContent =
+    currentPage === totalPages ? "Replay ↻" : "Next ✨";
+
+  document.getElementById("navigation").style.display =
+    currentPage === 8 ? "none" : "flex";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(currentPage === 2 || currentPage === 8){
+    hearts(currentPage === 8 ? 12 : 5);
   }
-
-  if (name) {
-    name.textContent = pageNames[currentPage - 1] || "Keep going ✨";
-  }
-
-  if (fill) {
-    fill.style.width =
-      (currentPage / totalPages * 100) + "%";
-  }
-
-  if (dots) {
-    Array.from(dots.children).forEach((dot, index) => {
-      dot.classList.toggle(
-        "active",
-        index === currentPage - 1
-      );
-    });
-  }
-
-  if (back) {
-    back.disabled = currentPage === 1;
-  }
-
-  if (next) {
-    next.textContent =
-      currentPage === totalPages ? "Replay ↺" : "Next ✨";
-  }
-
-  if (nav) {
-    nav.style.opacity = currentPage === 1 ? ".72" : "1";
-  }
-
-  if (currentPage === 2) hearts(5);
-  if (currentPage === totalPages) hearts(9);
 }
 
-function nextPage() {
-  if (currentPage >= totalPages) {
+function nextPage(){
+  if(currentPage >= totalPages){
     showPage(1);
-  } else {
+  }else{
     showPage(currentPage + 1);
   }
 }
 
-function previousPage() {
-  showPage(currentPage - 1);
+function previousPage(){
+  if(currentPage > 1){
+    showPage(currentPage - 1);
+  }
 }
 
-/* Make navigation available to HTML buttons. */
-window.showPage = showPage;
-window.nextPage = nextPage;
-window.previousPage = previousPage;
+/* QUIZ */
+function answerQuiz(answer){
+  document.getElementById("quizResult").textContent =
+    "Aww! Your answer has been saved. 💗";
 
-/* =========================================
-   QUIZ
-================
-*/
+  saveResponse("Quiz Answer", answer);
+}
+
+/* ORIGINAL FIVE SECRET SURPRISES */
+const surprises = [
+  "Official reminder: you looked lovely on our first date. ❤️",
+  "Breaking news: your smile has been nominated for an award. 😂",
+  "Your presence made an ordinary day feel special. 💗",
+  "A little reminder that good memories deserve a sequel. ✨",
+  "Secret message: you are genuinely appreciated. 🥰"
+];
+
+let surpriseIndex = 0;
+
+function reveal(){
+  surpriseIndex = (surpriseIndex + 1) % surprises.length;
+
+  document.getElementById("surprise").textContent =
+    surprises[surpriseIndex];
+
+  document.getElementById("surpriseCount").textContent =
+    "Surprise number " + (surpriseIndex + 1) + " unlocked! 🎉";
+
+  saveResponse(
+    "Secret Surprise Opened",
+    surprises[surpriseIndex]
+  );
+
+  hearts(5);
+}
+
+/* SECOND DATE RESPONSE */
+function dateResponse(answer){
+  document.getElementById("dateResult").textContent =
+    "Your answer has been saved. Thank you, Gauri! 💗";
+
+  saveResponse("Second Date Response", answer);
+}
+
+/* FLOATING HEARTS */
+function hearts(amount){
+  const symbols = ["💗","♡","✨","💕"];
+
+  for(let i = 0; i < amount; i++){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6500);
+  }
+}
+
+/* START WEBSITE */
+showPage(1);
 </script>
+
 </body>
 </html>
